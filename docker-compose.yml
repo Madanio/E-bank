@@ -1,0 +1,18 @@
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    command: start-dev --import-realm
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?voir .env.example}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?voir .env.example}
+      DEMO_CLIENT1_PASSWORD: ${DEMO_CLIENT1_PASSWORD:?voir .env.example}
+      DEMO_CLIENT2_PASSWORD: ${DEMO_CLIENT2_PASSWORD:?voir .env.example}
+      DEMO_CONSEILLER1_PASSWORD: ${DEMO_CONSEILLER1_PASSWORD:?voir .env.example}
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - ./keycloak/import:/opt/keycloak/data/import:ro
+      - keycloak-data:/opt/keycloak/data/h2
+
+volumes:
+  keycloak-data:
