@@ -1,5 +1,6 @@
 package net.madani.customerservice.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -20,4 +21,7 @@ public class Customer {
     private Long id;
     private String name;
     private String email;
+    // Claim "sub" du jeton Keycloak, null si le client n'a pas encore de compte de connexion
+    @Column(unique = true)
+    private String keycloakId;
 }
