@@ -10,8 +10,20 @@ spring:
         jwt:
           issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/ebank}
           audiences: ebank-api
-  # Les routes vers les microservices seront ajoutées sous
-  # spring.cloud.gateway.server.webflux.routes
+  cloud:
+    gateway:
+      server:
+        webflux:
+          # Adresses directes tant que discovery-service n'existe pas
+          routes:
+            - id: customer-service
+              uri: ${CUSTOMER_SERVICE_URI:http://localhost:8056}
+              predicates:
+                - Path=/customers/**
+            - id: ebank-service
+              uri: ${EBANK_SERVICE_URI:http://localhost:8057}
+              predicates:
+                - Path=/accounts/**
 
 management:
   endpoints:
