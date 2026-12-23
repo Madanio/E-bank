@@ -12,7 +12,7 @@ services:
       - "127.0.0.1:8180:8080"
     volumes:
       - ./keycloak/import:/opt/keycloak/data/import:ro
-      - keycloak-data:/opt/keycloak/data/h2
+      - keycloak-data:/opt/keycloak/data
 
 volumes:
   keycloak-data:

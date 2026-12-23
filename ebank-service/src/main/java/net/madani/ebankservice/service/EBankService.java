@@ -63,10 +63,17 @@ public class EBankService {
 
     public BankAccount saveBankAccount(BankAccount bankAccount) {
         // Entre micro-services, l'integrite referentielle est verifiee dans le code
+        if (bankAccount.getCustomerId() == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "customerId is required");
+        }
+        // Forme negative pour refuser aussi NaN
+        if (!(bankAccount.getBalance() >= 0)) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "balance must not be negative");
+        }
         try {
             customerRestClient.getCustomerById(bankAccount.getCustomerId());
-        } catch (Exception e) {
-            throw new RuntimeException("Customer " + bankAccount.getCustomerId() + " not found : " + e.getMessage());
+        } catch (FeignException.NotFound e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Customer not found");
         }
         bankAccount.setId(UUID.randomUUID().toString());
         bankAccount.setCreatedAt(new Date());

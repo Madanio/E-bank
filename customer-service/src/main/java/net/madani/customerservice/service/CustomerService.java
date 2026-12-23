@@ -2,6 +2,7 @@ package net.madani.customerservice.service;
 
 import net.madani.customerservice.entities.Customer;
 import net.madani.customerservice.repository.CustomerRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -31,6 +32,12 @@ public class CustomerService {
     }
 
     public Customer saveCustomer(Customer customer) {
-        return customerRepository.save(customer);
+        // Toujours une creation : un id recu dans la requete ne doit pas ecraser un client existant
+        customer.setId(null);
+        try {
+            return customerRepository.save(customer);
+        } catch (DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Keycloak user already linked to a customer");
+        }
     }
 }

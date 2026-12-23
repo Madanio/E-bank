@@ -63,7 +63,7 @@ class AccountSecurityTests {
         customerService = exchange -> {
             String authorization = exchange.getRequestHeaders().getFirst("Authorization");
             String path = exchange.getRequestURI().getPath();
-            if (("Bearer " + conseiller).equals(authorization) && path.matches("/customers/\\d+")) {
+            if (("Bearer " + conseiller).equals(authorization) && path.matches("/customers/[123]")) {
                 respondCustomer(exchange, path.substring("/customers/".length()));
             } else if (path.equals("/customers/me") && idsByToken.containsKey(String.valueOf(authorization))) {
                 respondCustomer(exchange, idsByToken.get(authorization).toString());
@@ -141,6 +141,18 @@ class AccountSecurityTests {
         assertThat(accountRepository.count()).isEqualTo(before);
         assertThat(send("/accounts", conseiller, body).statusCode()).isEqualTo(200);
         assertThat(accountRepository.count()).isEqualTo(before + 1);
+    }
+
+    @Test
+    void invalidAccountIsRefused() throws Exception {
+        long before = accountRepository.count();
+        for (String body : List.of(
+                "{\"balance\":10}",
+                "{\"customerId\":999,\"balance\":10}",
+                "{\"customerId\":3,\"balance\":-1}")) {
+            assertThat(send("/accounts", conseiller, body).statusCode()).as(body).isEqualTo(400);
+        }
+        assertThat(accountRepository.count()).isEqualTo(before);
     }
 
     @Test

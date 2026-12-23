@@ -108,6 +108,21 @@ class CustomerSecurityTests {
     }
 
     @Test
+    void creationNeverOverwritesAnExistingCustomer() throws Exception {
+        HttpResponse<String> response = send("/customers", conseiller, "{\"id\":1,\"name\":\"Autre\"}");
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(objectMapper.readTree(response.body()).get("id").asInt()).isNotEqualTo(1);
+        assertThat(json("/customers/me", client1).get("name").asText()).isEqualTo("Mohamed");
+    }
+
+    @Test
+    void keycloakUserIsLinkedToOneCustomerOnly() throws Exception {
+        String body = "{\"name\":\"Doublon\",\"keycloakId\":\"" + CLIENT1 + "\"}";
+        assertThat(send("/customers", conseiller, body).statusCode()).isEqualTo(409);
+        assertThat(json("/customers/me", client1).get("name").asText()).isEqualTo("Mohamed");
+    }
+
+    @Test
     void unknownCustomerStays404() throws Exception {
         assertThat(status("/customers/999", conseiller)).isEqualTo(404);
     }
