@@ -1,0 +1,23 @@
+server:
+  port: ${GATEWAY_PORT:8888}
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8180/realms/ebank}
+          audiences: ebank-api
+  # Les routes vers les microservices seront ajoutées sous
+  # spring.cloud.gateway.server.webflux.routes
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+ebank:
+  web-origin: ${EBANK_WEB_ORIGIN:http://localhost:4200}
