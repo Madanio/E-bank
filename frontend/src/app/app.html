@@ -6,6 +6,9 @@
         <a routerLink="/mes-comptes" routerLinkActive="active" ariaCurrentWhenActive="page">
           Mes comptes
         </a>
+        <a routerLink="/telegram" routerLinkActive="active" ariaCurrentWhenActive="page"
+          >Telegram</a
+        >
       }
       @if (user.roles.includes('CONSEILLER')) {
         <a routerLink="/clients" routerLinkActive="active" ariaCurrentWhenActive="page">Clients</a>

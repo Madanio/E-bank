@@ -12,6 +12,12 @@ export const routes: Routes = [
     loadComponent: () => import('./accounts/accounts').then((m) => m.Accounts),
   },
   {
+    path: 'telegram',
+    title: 'Mon compte Telegram - E-Bank',
+    canActivate: [requireRole('CLIENT')],
+    loadComponent: () => import('./security-telegram/telegram-link').then((m) => m.TelegramLink),
+  },
+  {
     path: 'clients',
     title: 'Clients - E-Bank',
     canActivate: [requireRole('CONSEILLER')],
