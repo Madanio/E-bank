@@ -39,3 +39,31 @@ button.secondary {
   outline: 3px solid var(--primary);
   outline-offset: 2px;
 }
+
+.alert {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--danger);
+  background: var(--surface);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+}
+
+th,
+td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.identifier {
+  overflow-wrap: anywhere;
+}

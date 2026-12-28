@@ -16,6 +16,23 @@ header {
   text-decoration: none;
 }
 
+nav {
+  display: flex;
+  gap: 1rem;
+  margin-right: auto;
+  margin-left: 1rem;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav a.active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
 .account {
   display: flex;
   flex-wrap: wrap;
@@ -35,10 +52,4 @@ main {
   max-width: 60rem;
   margin: 0 auto;
   padding: 2rem 1.5rem;
-}
-
-.alert {
-  padding: 0.75rem 1rem;
-  border-left: 4px solid var(--danger);
-  background: var(--surface);
 }

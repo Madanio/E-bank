@@ -1,6 +1,16 @@
 <header>
   <a class="brand" routerLink="/">E-Bank</a>
   @if (auth.user(); as user) {
+    <nav aria-label="Navigation principale">
+      @if (user.roles.includes('CLIENT')) {
+        <a routerLink="/mes-comptes" routerLinkActive="active" ariaCurrentWhenActive="page">
+          Mes comptes
+        </a>
+      }
+      @if (user.roles.includes('CONSEILLER')) {
+        <a routerLink="/clients" routerLinkActive="active" ariaCurrentWhenActive="page">Clients</a>
+      }
+    </nav>
     <div class="account">
       <span class="name">{{ user.name }}</span>
       @if (roleLabel()) {
