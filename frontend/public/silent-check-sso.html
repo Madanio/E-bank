@@ -1,0 +1,9 @@
+<!doctype html>
+<!-- Chargée dans une iframe invisible : transmet à l'application la réponse de Keycloak. -->
+<html lang="fr">
+  <body>
+    <script>
+      parent.postMessage(location.href, location.origin);
+    </script>
+  </body>
+</html>

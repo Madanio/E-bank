@@ -1,0 +1,24 @@
+<header>
+  <a class="brand" routerLink="/">E-Bank</a>
+  @if (auth.user(); as user) {
+    <div class="account">
+      <span class="name">{{ user.name }}</span>
+      @if (roleLabel()) {
+        <span class="role">{{ roleLabel() }}</span>
+      }
+      <button type="button" class="secondary" (click)="auth.logout()">Se déconnecter</button>
+    </div>
+  } @else if (auth.available()) {
+    <button type="button" (click)="auth.login()">Se connecter</button>
+  }
+</header>
+
+<main>
+  @if (!auth.available()) {
+    <p class="alert" role="alert">
+      Le service de connexion ne répond pas. Vérifiez que Keycloak est démarré, puis rechargez la
+      page.
+    </p>
+  }
+  <router-outlet />
+</main>

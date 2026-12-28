@@ -1,0 +1,41 @@
+:root {
+  --primary: #1d4e89;
+  --primary-soft: #e3ecf7;
+  --danger: #b3261e;
+  --text: #1c2430;
+  --surface: #ffffff;
+  --background: #f5f7fa;
+  --border: #d9dfe7;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.375rem;
+  background: var(--primary);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
