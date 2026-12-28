@@ -21,6 +21,7 @@
         <module>api-gateway</module>
         <module>customer-service</module>
         <module>ebank-service</module>
+        <module>chatbot-service</module>
     </modules>
 
     <properties>
