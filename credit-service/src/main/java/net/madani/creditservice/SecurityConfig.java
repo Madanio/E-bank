@@ -33,6 +33,7 @@ public class SecurityConfig {
                         // Sinon une erreur 404 ou 500 serait transformee en 401
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/actuator/health").permitAll()
+                        .requestMatchers("/mcp").hasRole("CREDIT_MCP")
                         .requestMatchers("/credits", "/credits/**").authenticated()
                         // Console H2, autres endpoints actuator, Swagger
                         .anyRequest().denyAll())
