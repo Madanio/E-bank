@@ -29,7 +29,7 @@ import java.util.Set;
 @RequestMapping("/mcp")
 public class CreditMcpController {
     private static final String VERSION = "2025-06-18";
-    private static final Set<String> SUPPORTED = Set.of("2025-03-26", VERSION, "2025-11-25");
+    private static final Set<String> SUPPORTED = Set.of(VERSION);
 
     private final CreditService credits;
     private final ObjectMapper mapper;

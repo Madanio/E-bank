@@ -127,6 +127,7 @@ class CreditSecurityTests {
             "{\"amount\":0,\"durationMonths\":12}",
             "{\"amount\":1000.001,\"durationMonths\":12}",
             "{\"amount\":1000,\"durationMonths\":0}",
+            "{\"amount\":1000,\"durationMonths\":12.5}",
             "{\"amount\":1000,\"durationMonths\":361}", "{}"
         }) {
             mvc.perform(auth(post("/credits"), client1()).contentType(MediaType.APPLICATION_JSON).content(body))
