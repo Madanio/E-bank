@@ -1,0 +1,22 @@
+.credit-page { display: grid; gap: 1rem; max-width: 1200px; margin: auto; }
+.credit-header, .credit-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.credit-page h1, .credit-page h2 { margin: 0; }
+.credit-panel, .credit-success { display: grid; gap: .85rem; border: 1px solid var(--border, #d9dfe7); background: var(--surface, white); padding: 1.25rem; border-radius: .65rem; }
+.credit-panel { max-width: 540px; }
+.credit-panel label { font-weight: 600; }
+.credit-panel input, .credit-panel select, .credit-panel textarea { width: 100%; padding: .65rem; border: 1px solid #a3adb9; border-radius: .35rem; font: inherit; color: inherit; background: white; }
+.credit-summary { background: var(--primary-soft, #e3ecf7); padding: 1rem; border-radius: .5rem; }
+.credit-summary button, .credit-success button { margin: .25rem; }
+.credit-button { padding: .55rem 1rem; background: var(--primary, #1d4e89); color: white; border-radius: .35rem; text-decoration: none; }
+.credit-error { color: #a1251d; border-left: 4px solid #a1251d; padding: .8rem; background: #fff3f2; }
+.credit-success { border-left: 4px solid #157554; overflow-wrap: anywhere; }
+.credit-table { overflow-x: auto; border: 1px solid var(--border,#d9dfe7); border-radius: .5rem; }
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { padding: .75rem; border-bottom: 1px solid var(--border,#d9dfe7); text-align: left; vertical-align: top; }
+th { background: #eef2f7; }
+.credit-ref { min-width: 150px; overflow-wrap: anywhere; }
+td small { display: block; color: #4b5563; }
+td p { margin: .25rem 0; overflow-wrap: anywhere; }
+.credit-status { display: inline-block; white-space: nowrap; padding: .2rem .55rem; border-radius: 1rem; color: #6a4400; background: #fff0ce; }
+.credit-status[data-status="ACCEPTEE"] { color: #116544; background: #dcfce7; }
+.credit-status[data-status="REFUSEE"] { color: #9b241f; background: #fee2e2; }
