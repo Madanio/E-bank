@@ -1,12 +1,12 @@
 # Contrat MCP : intégration chatbot (Madani)
- 
+
 Le Credit-Service utilise le transport MCP **Streamable HTTP, JSON-RPC 2.0**,
 endpoint interne `http://localhost:8058/mcp` (port configurable).
 Le protocole de référence est le 2025-06-18. Pas de session SSE : chaque
 appel est indépendant et vérifie son jeton ; GET/DELETE renvoient 405.
 
 ## Keycloak (A2 à coordonner)
- 
+
 Configurer un client **confidentiel et uniquement service-account** nommé
 `ebank-chatbot` (ou renseigner `CREDIT_MCP_CLIENT_ID`). Lui attribuer le rôle
 realm **CREDIT_MCP** exclusivement, et ajouter à son access token l'audience
@@ -29,7 +29,7 @@ secret dans .env (non commité). Utiliser HTTPS en dehors de localhost.
 4. Ne pas conserver ni partager ces en-têtes entre conversations. Après dépôt,
    consommer l'étape de confirmation dans l'état du chatbot afin de ne pas
    rejouer la demande. Afficher la référence renvoyée.
-   
+
 L'API est volontairement interne et non routée par la Gateway. Aucun
 identifiant client n'est exposé dans les schémas des outils. Les deux canaux
 utilisent le même service de validation et la même base. L'identité Telegram
