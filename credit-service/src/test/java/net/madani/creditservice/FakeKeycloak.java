@@ -77,15 +77,25 @@ class FakeKeycloak {
         return token(newKey(), issuer(), AUDIENCE, 300, subject, roles);
     }
 
+    String tokenWithAuthorizedParty(String subject, String azp, String... roles) {
+        return tokenForParty(key, issuer(), AUDIENCE, 300, subject, azp, roles);
+    }
+
     private static String token(RSAKey key, String issuer, String audience, long expiresInSeconds,
                                 String subject, String... roles) {
+        String azp = List.of(roles).contains("CREDIT_MCP") ? "ebank-chatbot" : "ebank-web";
+        return tokenForParty(key, issuer, audience, expiresInSeconds, subject, azp, roles);
+    }
+
+    private static String tokenForParty(RSAKey key, String issuer, String audience, long expiresInSeconds,
+                                        String subject, String azp, String... roles) {
         Instant expiry = Instant.now().plusSeconds(expiresInSeconds);
         SignedJWT jwt = new SignedJWT(
                 new JWSHeader.Builder(JWSAlgorithm.RS256).keyID("test").build(),
                 new JWTClaimsSet.Builder()
                         .subject(subject).issuer(issuer).audience(audience)
                         .issueTime(Date.from(expiry.minusSeconds(600))).expirationTime(Date.from(expiry))
-                        .claim("azp", List.of(roles).contains("CREDIT_MCP") ? "ebank-chatbot" : "ebank-web")
+                        .claim("azp", azp)
                         .claim("realm_access", Map.of("roles", List.of(roles)))
                         .build());
         try {

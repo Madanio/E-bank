@@ -15,6 +15,11 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -122,6 +127,35 @@ class CreditSecurityTests {
     }
 
     @Test
+    void concurrentDecisionsProduceExactlyOneFinalDecision() throws Exception {
+        String reference = submit(client1());
+        String url = "/credits/" + reference + "/decision";
+        String token = adviser();
+        var ready = new CountDownLatch(2);
+        var start = new CountDownLatch(1);
+        try (var executor = Executors.newFixedThreadPool(2)) {
+            var first = executor.submit(() -> {
+                ready.countDown(); start.await();
+                return mvc.perform(auth(patch(url), token).contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"status\":\"ACCEPTEE\",\"reason\":\"Valide\"}")).andReturn().getResponse().getStatus();
+            });
+            var second = executor.submit(() -> {
+                ready.countDown(); start.await();
+                return mvc.perform(auth(patch(url), token).contentType(MediaType.APPLICATION_JSON)
+                    .content("{\"status\":\"REFUSEE\",\"reason\":\"Incomplet\"}")).andReturn().getResponse().getStatus();
+            });
+            boolean bothReady = ready.await(5, TimeUnit.SECONDS);
+            start.countDown();
+            assertThat(bothReady).isTrue();
+            assertThat(List.of(first.get(10, TimeUnit.SECONDS), second.get(10, TimeUnit.SECONDS)))
+                .containsExactlyInAnyOrder(200, 409);
+        } finally {
+            start.countDown();
+        }
+        assertThat(repository.findById(reference).orElseThrow().getDecidedAt()).isNotNull();
+    }
+
+    @Test
     void badSubmissionsAndCounselorSubmissionAreRejected() throws Exception {
         for (String body : new String[] {
             "{\"amount\":0,\"durationMonths\":12}",
@@ -169,6 +203,8 @@ class CreditSecurityTests {
         mvc.perform(mcp(client1(), "client-1", DEPOSIT).header("X-Credit-Confirmed", "true"))
             .andExpect(status().isForbidden());
         mvc.perform(mcp(adviser(), "client-1", STATUSES)).andExpect(status().isForbidden());
+        mvc.perform(mcp(KEYCLOAK.tokenWithAuthorizedParty("wrong-service", "other-client", "CREDIT_MCP"),
+            "client-1", DEPOSIT).header("X-Credit-Confirmed", "true")).andExpect(status().isForbidden());
         mvc.perform(mcp(chatbot(), null, DEPOSIT).header("X-Credit-Confirmed", "true"))
             .andExpect(status().isOk()).andExpect(jsonPath("$.result.isError").value(true));
         mvc.perform(mcp(chatbot(), "client-1", DEPOSIT))
