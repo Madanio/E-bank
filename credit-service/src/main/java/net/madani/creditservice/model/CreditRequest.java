@@ -46,6 +46,17 @@ public class CreditRequest {
         this.submittedAt = submittedAt;
     }
 
+    public void decide(CreditStatus decision, String reason, Instant at) {
+        if (status != CreditStatus.EN_ATTENTE) throw new IllegalStateException("Demande déjà traitée");
+        if (decision != CreditStatus.ACCEPTEE && decision != CreditStatus.REFUSEE)
+            throw new IllegalArgumentException("Décision invalide");
+        if (reason == null || reason.isBlank() || reason.length() > 1000)
+            throw new IllegalArgumentException("Motif obligatoire (1000 caractères maximum)");
+        this.status = decision;
+        this.reason = reason.strip();
+        this.decidedAt = at;
+    }
+
     public String getReference() { return reference; }
     public String getCustomerId() { return customerId; }
     public BigDecimal getAmount() { return amount; }

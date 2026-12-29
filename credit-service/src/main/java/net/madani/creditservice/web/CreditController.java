@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import java.time.Instant;
 import java.util.List;
 
 @RestController
@@ -37,7 +38,16 @@ public class CreditController {
 
     @GetMapping
     @PreAuthorize("hasRole('CONSEILLER')")
-    public List<CreditView> all() { return credits.allRequests(); }
+    public List<CreditView> all(@RequestParam(required = false) Instant from,
+                                @RequestParam(required = false) Instant to) {
+        return credits.allRequests(from, to);
+    }
+
+    @PatchMapping("/{reference}/decision")
+    @PreAuthorize("hasRole('CONSEILLER')")
+    public CreditView decide(@PathVariable String reference, @Valid @RequestBody CreditDecision decision) {
+        return credits.decide(reference, decision);
+    }
 
     @GetMapping("/{reference}")
     @PreAuthorize("hasAnyRole('CLIENT','CONSEILLER')")
