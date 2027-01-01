@@ -23,6 +23,7 @@ import java.net.http.HttpResponse;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Callable;
@@ -44,7 +45,8 @@ class TelegramLinkTests {
     private final String client1 = KEYCLOAK.token(CLIENT1, "CLIENT");
     private final String client2 = KEYCLOAK.token(CLIENT2, "CLIENT");
     private final HttpClient http = HttpClient.newHttpClient();
-    private final Instant now = Instant.now();
+    // A la milliseconde : H2 arrondit a la microseconde, l'horloge Windows est plus precise
+    private final Instant now = Instant.now().truncatedTo(ChronoUnit.MILLIS);
 
     @MockitoBean
     private Clock clock;
