@@ -22,4 +22,10 @@ L'application s'ouvre sur http://localhost:4200. Le port est imposé par la conf
 | `credit`               | B : demandes de crédit                        |
 | `analytics-statements` | C : analyse des opérations, relevés           |
 
-`AuthService` (dossier `security-telegram`) donne l'utilisateur connecté et ses rôles aux trois lots.
+## À réutiliser dans chaque lot
+
+- **Utilisateur connecté :** `inject(AuthService).user()` donne son nom et ses rôles.
+- **Page réservée à un rôle :** `canActivate: [requireRole('CLIENT')]` ou `'CONSEILLER'`, dans
+  `app.routes.ts`.
+- **Appel d'une API :** utiliser `HttpClient` ou `httpResource` avec `environment.apiUrl`. Le jeton
+  est ajouté automatiquement. Exemple dans `accounts/accounts.ts`.

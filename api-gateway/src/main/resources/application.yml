@@ -23,7 +23,15 @@ spring:
             - id: ebank-service
               uri: ${EBANK_SERVICE_URI:http://localhost:8057}
               predicates:
-                - Path=/accounts/**
+                - Path=/accounts/**,/operations/**
+            - id: data-analytics-service
+              uri: ${ANALYTICS_SERVICE_URI:http://localhost:8059}
+              predicates:
+                - Path=/analytics/**
+            - id: chatbot-service
+              uri: ${CHATBOT_SERVICE_URI:http://localhost:8058}
+              predicates:
+                - Path=/telegram/**
 
 management:
   endpoints:

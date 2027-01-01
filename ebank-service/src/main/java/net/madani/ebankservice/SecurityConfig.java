@@ -34,7 +34,7 @@ public class SecurityConfig {
                         // Sinon une erreur 404 ou 500 serait transformee en 401
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/actuator/health").permitAll()
-                        .requestMatchers("/accounts/**").authenticated()
+                        .requestMatchers("/accounts/**", "/operations/**").authenticated()
                         // Console H2, autres endpoints actuator, Swagger
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))

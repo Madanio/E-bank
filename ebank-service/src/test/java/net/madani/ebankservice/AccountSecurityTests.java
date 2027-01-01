@@ -26,7 +26,8 @@ import java.util.Map;
 import static org.assertj.core.api.Assertions.assertThat;
 
 // Le serveur de test joue aussi customer-service : il ne reconnait un client que si son jeton est bien transmis.
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "spring.kafka.admin.auto-create=false")
 class AccountSecurityTests {
     private static final FakeKeycloak KEYCLOAK = new FakeKeycloak();
     // JUnit cree une instance par test, avec de nouveaux jetons

@@ -1,0 +1,49 @@
+<h1>Mon compte Telegram</h1>
+
+@if (failed()) {
+  <p class="alert" role="alert">L’opération a échoué. Réessayez dans un instant.</p>
+}
+
+@if (status.hasValue()) {
+  @if (status.value(); as link) {
+    @if (link.linked) {
+      <p role="status">
+        Votre compte Telegram
+        @if (link.telegramName) {
+          <strong>{{ link.telegramName }}</strong>
+        }
+        est associé depuis le {{ link.linkedAt | date: "d MMMM y 'à' HH:mm" }}.
+      </p>
+      <button type="button" class="secondary" [disabled]="busy()" (click)="unlink()">
+        Supprimer l’association
+      </button>
+    } @else if (code() && secondsLeft() > 0) {
+      <p>Envoyez ce message au bot E-Bank dans Telegram :</p>
+      <p class="code">/start {{ code()?.code }}</p>
+      @if (botUrl(); as url) {
+        <p><a [href]="url" target="_blank" rel="noopener">Ouvrir le bot dans Telegram</a></p>
+      }
+      <p>
+        Ce code est valable une seule fois, encore <span class="time">{{ timeLeft() }}</span>. Ne le
+        partagez avec personne. Cette page se met à jour toute seule.
+      </p>
+    } @else {
+      @if (code()) {
+        <p role="status">Ce code a expiré.</p>
+      } @else {
+        <p>
+          Associez votre compte Telegram pour déposer une demande de crédit en discutant avec le bot
+          E-Bank.
+        </p>
+      }
+      <button type="button" [disabled]="busy()" (click)="requestCode()">
+        {{ code() ? 'Obtenir un nouveau code' : 'Obtenir un code' }}
+      </button>
+    }
+  }
+} @else if (status.isLoading()) {
+  <p role="status">Chargement…</p>
+} @else {
+  <p class="alert" role="alert">L’état de l’association n’a pas pu être chargé.</p>
+  <button type="button" (click)="status.reload()">Réessayer</button>
+}

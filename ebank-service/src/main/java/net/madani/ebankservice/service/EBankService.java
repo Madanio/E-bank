@@ -66,8 +66,7 @@ public class EBankService {
         if (bankAccount.getCustomerId() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "customerId is required");
         }
-        // Forme negative pour refuser aussi NaN
-        if (!(bankAccount.getBalance() >= 0)) {
+        if (bankAccount.getBalance() == null || bankAccount.getBalance().signum() < 0) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "balance must not be negative");
         }
         try {

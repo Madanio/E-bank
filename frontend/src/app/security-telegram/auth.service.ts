@@ -33,9 +33,9 @@ export class AuthService {
     };
   });
 
-  /** Redirige vers la page de connexion Keycloak, puis revient à la page actuelle. */
-  login(): Promise<void> {
-    return this.keycloak.login({ redirectUri: this.document.location.href });
+  /** Redirige vers la page de connexion Keycloak, puis revient à `path` (page actuelle par défaut). */
+  login(path = this.document.location.href): Promise<void> {
+    return this.keycloak.login({ redirectUri: new URL(path, this.document.baseURI).href });
   }
 
   /** Ferme aussi la session Keycloak, puis revient à l'accueil. */

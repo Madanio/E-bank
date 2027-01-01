@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { KEYCLOAK_EVENT_SIGNAL, KeycloakEvent, KeycloakEventType } from 'keycloak-angular';
 import Keycloak from 'keycloak-js';
 import { App } from './app';
@@ -61,16 +61,22 @@ describe('App', () => {
     signIn('CONSEILLER');
     const { element } = await render();
     expect(element.querySelector('.role')?.textContent).toBe('Conseiller');
+    expect([...element.querySelectorAll('nav a')].map((a) => a.textContent?.trim())).toEqual([
+      'Clients',
+      'Opérations',
+    ]);
   });
 
   it('revient à l’état déconnecté quand la session se termine', async () => {
     signIn('CLIENT');
     const { fixture, element, button } = await render();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl');
     keycloak.authenticated = false;
     keycloak.tokenParsed = undefined;
     events.set({ type: KeycloakEventType.AuthLogout });
     await fixture.whenStable();
     expect(element.querySelector('.name')).toBeNull();
+    expect(navigate).toHaveBeenCalledWith('/');
     expect(button()?.textContent).toBe('Se connecter');
   });
 
