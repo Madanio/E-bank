@@ -1,0 +1,77 @@
+<h1>Opérations en temps réel</h1>
+
+<form (submit)="record($event)">
+  <label>
+    Compte
+    <select name="accountId" required>
+      @if (accounts.hasValue()) {
+        @for (account of accounts.value(); track account.id) {
+          <option [value]="account.id">
+            {{ account.id }} ({{ account.balance | currency: 'MAD' : 'DH' }})
+          </option>
+        }
+      }
+    </select>
+  </label>
+  <label>
+    Type
+    <select name="type">
+      <option value="CREDIT">Crédit</option>
+      <option value="DEBIT">Débit</option>
+    </select>
+  </label>
+  <label>
+    Montant (DH)
+    <input name="amount" type="number" min="0.01" step="0.01" required />
+  </label>
+  <button type="submit" [disabled]="busy()">Enregistrer</button>
+</form>
+
+@if (message()) {
+  <p role="status">{{ message() }}</p>
+}
+@if (error()) {
+  <p class="alert" role="alert">{{ error() }}</p>
+}
+
+<p class="periods">
+  <button type="button" [class.secondary]="period() !== 'DAY'" (click)="period.set('DAY')">
+    Par jour
+  </button>
+  <button type="button" [class.secondary]="period() !== 'MONTH'" (click)="period.set('MONTH')">
+    Par mois
+  </button>
+</p>
+
+@if (totals.hasValue()) {
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Période</th>
+        <th scope="col">Compte</th>
+        <th scope="col" class="amount">Opérations</th>
+        <th scope="col" class="amount">Débits</th>
+        <th scope="col" class="amount">Crédits</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of totals.value(); track row.period + row.accountId) {
+        <tr>
+          <td>{{ row.period }}</td>
+          <td class="identifier">{{ row.accountId }}</td>
+          <td class="amount">{{ row.count }}</td>
+          <td class="amount">{{ row.totalDebit | currency: 'MAD' : 'DH' }}</td>
+          <td class="amount">{{ row.totalCredit | currency: 'MAD' : 'DH' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">Aucune opération pour le moment.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else if (totals.isLoading()) {
+  <p role="status">Chargement…</p>
+} @else {
+  <p class="alert" role="alert">Les chiffres ne sont pas disponibles. Nouvel essai automatique.</p>
+}

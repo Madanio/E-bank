@@ -61,7 +61,10 @@ describe('App', () => {
     signIn('CONSEILLER');
     const { element } = await render();
     expect(element.querySelector('.role')?.textContent).toBe('Conseiller');
-    expect(element.querySelector('nav')?.textContent?.trim()).toBe('Clients');
+    expect([...element.querySelectorAll('nav a')].map((a) => a.textContent?.trim())).toEqual([
+      'Clients',
+      'Opérations',
+    ]);
   });
 
   it('revient à l’état déconnecté quand la session se termine', async () => {

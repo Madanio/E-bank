@@ -23,6 +23,13 @@ export const routes: Routes = [
     canActivate: [requireRole('CONSEILLER')],
     loadComponent: () => import('./customers/customers').then((m) => m.Customers),
   },
+  {
+    path: 'operations',
+    title: 'Opérations en temps réel - E-Bank',
+    canActivate: [requireRole('CONSEILLER')],
+    loadComponent: () =>
+      import('./analytics-statements/operations-dashboard').then((m) => m.OperationsDashboard),
+  },
   { path: 'acces-refuse', component: AccessDenied, title: 'Accès refusé - E-Bank' },
   { path: '**', redirectTo: '' },
 ];
