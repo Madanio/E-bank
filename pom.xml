@@ -22,6 +22,7 @@
         <module>customer-service</module>
         <module>ebank-service</module>
         <module>chatbot-service</module>
+        <module>data-analytics-service</module>
     </modules>
 
     <properties>
