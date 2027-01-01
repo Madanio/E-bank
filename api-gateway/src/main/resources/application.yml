@@ -24,6 +24,10 @@ spring:
               uri: ${EBANK_SERVICE_URI:http://localhost:8057}
               predicates:
                 - Path=/accounts/**
+            - id: credit-service
+              uri: ${CREDIT_SERVICE_URI:http://localhost:8058}
+              predicates:
+                - Path=/credits/**
 
 management:
   endpoints:

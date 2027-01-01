@@ -14,3 +14,7 @@ dist/
 # Système
 .DS_Store
 *.log
+
+# Donnees locales du Credit-Service
+credit-service/data/
+/data/
