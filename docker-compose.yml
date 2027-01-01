@@ -14,5 +14,11 @@ services:
       - ./keycloak/import:/opt/keycloak/data/import:ro
       - keycloak-data:/opt/keycloak/data
 
+  # Un seul noeud, sans Zookeeper. La configuration par defaut de l'image annonce localhost:9092.
+  kafka:
+    image: apache/kafka:3.9.1
+    ports:
+      - "127.0.0.1:9092:9092"
+
 volumes:
   keycloak-data:

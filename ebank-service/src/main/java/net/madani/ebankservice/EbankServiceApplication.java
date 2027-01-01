@@ -8,6 +8,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.cloud.openfeign.EnableFeignClients;
 import org.springframework.context.annotation.Bean;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.Date;
 import java.util.UUID;
 
@@ -30,7 +32,7 @@ public class EbankServiceApplication {
                     accountRepository.save(BankAccount.builder()
                             .id(UUID.randomUUID().toString())
                             .createdAt(new Date())
-                            .balance(1000 + Math.random() * 90000)
+                            .balance(BigDecimal.valueOf(1000 + Math.random() * 90000).setScale(2, RoundingMode.HALF_UP))
                             .type(Math.random() < 0.5 ? "CURRENT_ACCOUNT" : "SAVING_ACCOUNT")
                             .customerId((long) i)
                             .build());

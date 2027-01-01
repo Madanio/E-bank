@@ -1,5 +1,6 @@
 package net.madani.ebankservice.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Transient;
@@ -11,6 +12,7 @@ import lombok.Setter;
 import lombok.ToString;
 import net.madani.ebankservice.model.Customer;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 @Entity
@@ -20,7 +22,8 @@ public class BankAccount {
     @Id
     private String id;
     private Date createdAt;
-    private double balance;
+    @Column(precision = 19, scale = 2)
+    private BigDecimal balance;
     private String type;
     // Bases separees : le compte ne garde que l'id du client
     private Long customerId;
